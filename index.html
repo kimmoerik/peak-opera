@@ -400,4 +400,454 @@
     .faq-accordion summary::after {
       content: '+';
       font-size: 1.3rem;
-      font
+      font-weight: bold;
+      color: var(--accent-color);
+      flex-shrink: 0;
+    }
+    .faq-accordion[open] summary::after {
+      content: '−';
+    }
+    .faq-accordion summary:hover {
+      background-color: #f1ece2;
+    }
+    .faq-accordion p {
+      padding: 0.9rem 1.1rem;
+      border-top: 1px solid #e2ddd5;
+      background-color: var(--white);
+      color: var(--text-color);
+      font-size: 0.95rem;
+    }
+
+    /* Floating Back to Top Button */
+    #backToTopBtn {
+      display: none; 
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 1500;
+      border: none;
+      outline: none;
+      background-color: var(--primary-color);
+      color: var(--accent-color);
+      cursor: pointer;
+      padding: 0.8rem 1.1rem;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+    #backToTopBtn:hover {
+      background-color: var(--accent-color);
+      color: var(--primary-color);
+      transform: translateY(-3px);
+    }
+
+    /* Modals */
+    .modal {
+      display: none; 
+      position: fixed; 
+      z-index: 2000; 
+      left: 0;
+      top: 0;
+      width: 100%; 
+      height: 100%; 
+      background-color: rgba(0,0,0,0.6); 
+    }
+    .modal-content {
+      background-color: var(--white);
+      margin: 10% auto; 
+      padding: 2rem;
+      border-radius: 8px;
+      max-width: 540px;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    .close-btn {
+      position: absolute;
+      right: 1rem;
+      top: 0.5rem;
+      color: #aaa;
+      font-size: 1.8rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .close-btn:hover {
+      color: #000;
+    }
+    footer {
+      background-color: var(--primary-color);
+      color: var(--white);
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+    .footer-link {
+      color: var(--accent-color);
+      text-decoration: underline;
+      font-weight: bold;
+    }
+    .footer-link:hover {
+      color: var(--white);
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 0.8rem 1.2rem;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--primary-color);
+        padding: 1rem 1.5rem 1.4rem;
+        gap: 0.8rem;
+        border-top: 1px solid rgba(212, 175, 55, 0.35);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .nav-links a {
+        display: block;
+        padding: 0.3rem 0;
+      }
+      .questions-container {
+        grid-template-columns: 1fr;
+      }
+      .timer-boxes {
+        gap: 0.8rem;
+      }
+      .timer-box {
+        min-width: 65px;
+        padding: 0.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Back to Top Button -->
+  <button type="button" id="backToTopBtn" onclick="scrollToTop()" title="Go to top">&#9650;</button>
+
+  <!-- Navigation Bar -->
+  <header id="top">
+    <nav>
+      <a href="#" class="logo-container" aria-label="Peak Opera Home">
+        <!-- Custom Stencil SVG Logo (Header Version) -->
+        <svg class="nav-logo-svg" viewBox="0 0 320 80" xmlns="http://www.w3.org/2000/svg">
+          <!-- PEAK -->
+          <path d="M 10 10 H 22 C 30 10 34 14 34 22 C 34 30 30 34 22 34 H 17 V 45 H 10 Z M 17 17 V 27 H 21 C 25 27 27 25 27 22 C 27 19 25 17 21 17 Z"/>
+          <path d="M 40 10 H 62 V 17 H 47 V 24 H 59 V 31 H 47 V 38 H 62 V 45 H 40 Z"/>
+          <path d="M 80 10 C 68 10 67 45 67 45 H 75 C 75 45 76 25 80 18 C 84 25 85 45 85 45 H 93 C 93 45 92 10 80 10 Z"/>
+          <path d="M 98 10 H 105 V 24 L 117 10 H 126 L 112 26 L 127 45 H 118 L 105 29 V 45 H 98 Z"/>
+          <!-- OPERA -->
+          <path d="M 138 10 C 130 10 126 18 126 27.5 C 126 37 130 45 138 45 C 146 45 150 37 150 27.5 C 150 18 146 10 138 10 Z M 138 17 C 141 17 143 21 143 27.5 C 143 34 141 38 138 38 C 135 38 133 34 133 27.5 C 133 21 135 17 138 17 Z"/>
+          <path d="M 156 10 H 168 C 176 10 180 14 180 22 C 180 30 176 34 168 34 H 163 V 45 H 156 Z M 163 17 V 27 H 167 C 171 27 173 25 173 22 C 173 19 171 17 167 17 Z"/>
+          <path d="M 186 10 H 208 V 17 H 193 V 24 H 205 V 31 H 193 V 38 H 208 V 45 H 186 Z"/>
+          <path d="M 214 10 H 226 C 232 10 236 13 236 19 C 236 24 233 27 228 28 L 237 45 H 228 L 220 29 H 221 V 45 H 214 Z M 221 17 V 23 H 225 C 228 23 229 22 229 20 C 229 18 228 17 225 17 Z"/>
+          <path d="M 252 10 C 240 10 239 45 239 45 H 247 C 247 45 248 25 252 18 C 256 25 257 45 257 45 H 265 C 265 45 264 10 252 10 Z"/>
+        </svg>
+      </a>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" onclick="toggleMenu()">&#9776; Menu</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#who-we-are" onclick="closeMenu()">Who We Are</a></li>
+        <li><a href="#upcoming-events" onclick="closeMenu()">Upcoming Events</a></li>
+        <li><a href="#auditions-info" onclick="closeMenu()">Auditions &amp; Practical Info</a></li>
+        <li><a href="#questions" onclick="closeMenu()">Questions</a></li>
+        <li><a href="#previous-shows" onclick="closeMenu()">Previous Shows Gallery</a></li>
+        <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Banner -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-logo-wrapper">
+        <!-- Custom Stencil SVG Logo (Main Banner Version) -->
+        <svg class="hero-logo-svg" viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg">
+          <!-- PEAK (Row 1) -->
+          <path d="M 10 10 H 22 C 30 10 34 14 34 22 C 34 30 30 34 22 34 H 17 V 45 H 10 Z M 17 17 V 27 H 21 C 25 27 27 25 27 22 C 27 19 25 17 21 17 Z"/>
+          <path d="M 40 10 H 62 V 17 H 47 V 24 H 59 V 31 H 47 V 38 H 62 V 45 H 40 Z"/>
+          <path d="M 80 10 C 68 10 67 45 67 45 H 75 C 75 45 76 25 80 18 C 84 25 85 45 85 45 H 93 C 93 45 92 10 80 10 Z"/>
+          <path d="M 98 10 H 105 V 24 L 117 10 H 126 L 112 26 L 127 45 H 118 L 105 29 V 45 H 98 Z"/>
+          <!-- OPERA (Row 2) -->
+          <path d="M 22 60 C 14 60 10 68 10 77.5 C 10 87 14 95 22 95 C 30 95 34 87 34 77.5 C 34 68 30 60 22 60 Z M 22 67 C 25 67 27 71 27 77.5 C 27 84 25 88 22 88 C 19 88 17 84 17 77.5 C 17 71 19 67 22 67 Z"/>
+          <path d="M 40 60 H 52 C 60 60 64 64 64 72 C 64 80 60 84 52 84 H 47 V 95 H 40 Z M 47 67 V 77 H 51 C 55 77 57 75 57 72 C 57 69 55 67 51 67 Z"/>
+          <path d="M 70 60 H 92 V 67 H 77 V 74 H 89 V 81 H 77 V 88 H 92 V 95 H 70 Z"/>
+          <path d="M 98 60 H 110 C 116 60 120 63 120 69 C 120 74 117 77 112 78 L 121 95 H 112 L 104 79 H 105 V 95 H 98 Z M 105 67 V 73 H 109 C 112 73 113 72 113 70 C 113 68 112 67 109 67 Z"/>
+          <path d="M 136 60 C 124 60 123 95 123 95 H 131 C 131 95 132 75 136 68 C 140 75 141 95 141 95 H 149 C 149 95 148 60 136 60 Z"/>
+        </svg>
+      </div>
+      <p>Performing at the International Gilbert &amp; Sullivan Festival</p>
+      <button type="button" class="hero-btn" onclick="openModal('getInTouchModal')">Join Our Next Show</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- Who We Are -->
+    <section id="who-we-are">
+      <h2>Who We Are</h2>
+      <p>We are Peak Opera. We are an amateur society who perform at the International Gilbert and Sullivan Festival every year. Everybody learns their music at home, then we meet up for a week of rehearsals and finish off the week by performing the show in the Buxton Opera House.</p>
+    </section>
+
+    <!-- Upcoming Events & Countdown -->
+    <section id="upcoming-events">
+      <h2>Upcoming Events</h2>
+      <p>Our standard event is performing at the International Gilbert and Sullivan Festival in Buxton. The show we will be performing in 2027 is HMS Pinafore. If you are interested in joining our production, please read the audition information.</p>
+
+      <!-- Live Countdown Timer Component -->
+      <div class="timer-container">
+        <div class="timer-title">Countdown to HMS Pinafore (5 August 2027)</div>
+        <div class="timer-boxes">
+          <div class="timer-box">
+            <div id="days" class="timer-number">00</div>
+            <div class="timer-label">Days</div>
+          </div>
+          <div class="timer-box">
+            <div id="hours" class="timer-number">00</div>
+            <div class="timer-label">Hours</div>
+          </div>
+          <div class="timer-box">
+            <div id="minutes" class="timer-number">00</div>
+            <div class="timer-label">Minutes</div>
+          </div>
+          <div class="timer-box">
+            <div id="seconds" class="timer-number">00</div>
+            <div class="timer-label">Seconds</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Auditions & Practical Info -->
+    <section id="auditions-info">
+      <h2>Auditions &amp; Practical Info</h2>
+      <p style="margin-bottom: 1.5rem;">Our upcoming event is our performance of HMS Pinafore.</p>
+      
+      <div class="grid-2">
+        <div class="card">
+          <h3>Auditions</h3>
+          <p style="margin-bottom: 1rem;">
+            If you would like to audition for a principal part, please 
+            <a class="audition-link" onclick="openModal('principalModal')">see further information here</a>.
+          </p>
+          <p>
+            If you would like to audition for our chorus, please 
+            <a class="audition-link" onclick="openModal('chorusModal')">see further information here</a>.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Practical Information</h3>
+          <p><strong>Rehearsal location:</strong> Buxton, England</p>
+          <p><strong>Rehearsal dates:</strong> 29 July - 5 August</p>
+          <p><strong>Principal rehearsal dates:</strong> 27 July - 5 August</p>
+          <p><strong>Show day:</strong> 5 August</p>
+          <p style="margin-top: 0.8rem; font-style: italic;">If you have any questions, please ask them below</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Questions Section -->
+    <section id="questions">
+      <h2>Questions</h2>
+      <div class="questions-container">
+        <!-- On-Page Question Form -->
+        <form action="https://formspree.io/f/xdendovy" method="POST" class="contact-form">
+          <p style="margin-bottom: 1.2rem;">Have a question? Ask us directly on the website below!</p>
+          <div class="form-group">
+            <label for="q-name">Your Name</label>
+            <input type="text" id="q-name" name="name" required placeholder="Enter your name">
+          </div>
+          <div class="form-group">
+            <label for="q-email">Your Email</label>
+            <input type="email" id="q-email" name="email" required placeholder="Enter your email">
+          </div>
+          <div class="form-group">
+            <label for="q-message">Your Question</label>
+            <textarea id="q-message" name="question" rows="4" required placeholder="Type your question here..."></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Send Question</button>
+        </form>
+
+        <!-- Quick FAQ Side-box -->
+        <div class="faq-box">
+          <h3>Common Questions</h3>
+          <p style="margin-top: 0.5rem;">Looking for quick answers?</p>
+          <button type="button" class="faq-btn" onclick="openModal('faqModal')">Frequently Asked Questions</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Previous Shows Gallery -->
+    <section id="previous-shows">
+      <h2>Previous Shows Gallery</h2>
+      <div class="gallery-teaser">
+        <span class="gallery-teaser-badge">Buxton Opera House Archive</span>
+        <h3>Stage &amp; Rehearsal Photos Coming Soon</h3>
+        <p>We are putting together highlights from our past International Gilbert &amp; Sullivan Festival performances. Check back soon to see our cast on stage in Buxton.</p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Update coming, for now, please use the form above</p>
+    </section>
+  </main>
+
+  <!-- Get In Touch / Join Our Next Show Modal -->
+  <div id="getInTouchModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('getInTouchModal')">&times;</span>
+      <h3 style="color: var(--primary-color); margin-bottom: 0.8rem;">Join our next show</h3>
+      <p>We are excited that you want to join our next show! Our upcoming event is HMS Pinafore, which will be performed in Buxton 2027. The deadline for principal auditions has passed, but if you want to join us as a member of our chorus, you can <a class="audition-link" onclick="closeModal('getInTouchModal'); openModal('chorusModal');">audition to join our chorus</a>.</p>
+    </div>
+  </div>
+
+  <!-- Principal Modal -->
+  <div id="principalModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('principalModal')">&times;</span>
+      <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">Principal Audition Information</h3>
+      <p><strong>HMS Pinafore</strong></p>
+      <p>The audition deadline for principal participation in our 2027 production of HMS Pinafore has expired.</p>
+    </div>
+  </div>
+
+  <!-- Chorus Modal -->
+  <div id="chorusModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('chorusModal')">&times;</span>
+      <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">Chorus Audition Information</h3>
+      <p>Update coming</p>
+    </div>
+  </div>
+
+  <!-- FAQ Modal (Interactive Accordion) -->
+  <div id="faqModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('faqModal')">&times;</span>
+      <h3 style="color: var(--primary-color); margin-bottom: 1.2rem;">Frequently Asked Questions</h3>
+
+      <details class="faq-accordion" open>
+        <summary>Is there a show fee?</summary>
+        <p>Yes, all participants are required to pay a show fee, which is the same for every participant. The exact amount varies from year to year, but last year it was approximately £170.</p>
+      </details>
+
+      <details class="faq-accordion">
+        <summary>Do I need to know the music and lyrics off book when I arrive?</summary>
+        <p>Yes, you need to be off book when you arrive, as the rehearsal period is used for learning choreography, setting scenes and doing run-throughs.</p>
+      </details>
+
+      <details class="faq-accordion">
+        <summary>Do I need to be a dancer to join Peak Opera?</summary>
+        <p>No, we do not have a requirement of you being a seasoned dancer for you to join us. However, you need to be able to perform lighter choreography and need to have general mobility.</p>
+      </details>
+    </div>
+  </div>
+
+  <footer>
+    <p>Website manager is <a href="mailto:sae17b@gmail.com" class="footer-link">Sophia Eriksson</a></p>
+  </footer>
+
+  <script>
+    /* Mobile Menu Toggle */
+    function toggleMenu() {
+      var navLinks = document.getElementById("navLinks");
+      var menuToggle = document.getElementById("menuToggle");
+      if (!navLinks || !menuToggle) return;
+      if (navLinks.classList.contains("active")) {
+        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰ Menu";
+      } else {
+        navLinks.classList.add("active");
+        menuToggle.setAttribute("aria-expanded", "true");
+        menuToggle.textContent = "✕ Close";
+      }
+    }
+
+    function closeMenu() {
+      var navLinks = document.getElementById("navLinks");
+      var menuToggle = document.getElementById("menuToggle");
+      if (!navLinks || !menuToggle) return;
+      navLinks.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰ Menu";
+    }
+
+    /* Modal Handlers */
+    function openModal(modalId) {
+      var modal = document.getElementById(modalId);
+      if (modal) modal.style.display = "block";
+    }
+
+    function closeModal(modalId) {
+      var modal = document.getElementById(modalId);
+      if (modal) modal.style.display = "none";
+    }
+
+    window.onclick = function(event) {
+      if (event.target.classList && event.target.classList.contains("modal")) {
+        event.target.style.display = "none";
+      }
+    };
+
+    /* Back to Top Scroll Logic */
+    var backToTopBtn = document.getElementById("backToTopBtn");
+    window.onscroll = function() {
+      if (!backToTopBtn) return;
+      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        backToTopBtn.style.display = "block";
+      } else {
+        backToTopBtn.style.display = "none";
+      }
+    };
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* Live Countdown Logic (Targeting 5 August 2027 at 19:30 / 7:30 PM) */
+    var targetDate = new Date("August 5, 2027 19:30:00").getTime();
+
+    function updateCountdown() {
+      var now = new Date().getTime();
+      var difference = targetDate - now;
+
+      if (difference > 0) {
+        var days = Math.floor(difference / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+        var seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+        document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+        document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+        document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+      } else {
+        document.getElementById("days").innerText = "00";
+        document.getElementById("hours").innerText = "00";
+        document.getElementById("minutes").innerText = "00";
+        document.getElementById("seconds").innerText = "00";
+      }
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
