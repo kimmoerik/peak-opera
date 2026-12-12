@@ -27,6 +27,7 @@
       color: var(--text-color);
       background-color: var(--light-bg);
     }
+
     /* Navigation Bar */
     header {
       background-color: var(--primary-color);
@@ -42,6 +43,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 0.8rem 2rem;
+      position: relative;
     }
     .logo-container {
       display: flex;
@@ -51,11 +53,27 @@
     .nav-logo-svg {
       height: 38px;
       width: auto;
-      fill: #ffffff; /* White logo text */
+      fill: #ffffff;
       transition: opacity 0.3s;
     }
     .logo-container:hover .nav-logo-svg {
       opacity: 0.85;
+    }
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1.5px solid var(--accent-color);
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .menu-toggle:hover {
+      background-color: var(--accent-color);
+      color: var(--primary-color);
     }
     .nav-links {
       list-style: none;
@@ -206,19 +224,13 @@
       letter-spacing: 1px;
       margin-top: 0.2rem;
     }
-    .timer-note {
-      margin-top: 1.2rem;
-      font-size: 0.9rem;
-      color: #666;
-      font-style: italic;
-    }
 
     /* Main Sections */
     section {
       max-width: 1100px;
       margin: 0 auto;
       padding: 3.5rem 2rem;
-      scroll-margin-top: 100px;
+      scroll-margin-top: 80px;
     }
     section:nth-child(even) {
       background-color: var(--white);
@@ -329,14 +341,81 @@
       color: var(--primary-color);
     }
 
-    /* Gallery Placeholder */
-    .gallery-placeholder {
-      padding: 2rem;
-      background: #eee;
-      border-radius: 8px;
+    /* Styled Previous Shows Teaser Card */
+    .gallery-teaser {
+      background: linear-gradient(135deg, var(--light-bg) 0%, #f3efe6 100%);
+      border: 1.5px solid var(--accent-color);
+      border-left: 5px solid var(--primary-color);
+      border-radius: 10px;
+      padding: 2.5rem 2rem;
       text-align: center;
-      color: #666;
-      font-style: italic;
+      box-shadow: 0 4px 12px rgba(92, 29, 36, 0.08);
+    }
+    .gallery-teaser-badge {
+      display: inline-block;
+      background-color: var(--primary-color);
+      color: var(--accent-color);
+      font-size: 0.8rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.3rem 0.9rem;
+      border-radius: 20px;
+      margin-bottom: 0.8rem;
+    }
+    .gallery-teaser h3 {
+      color: var(--primary-color);
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+    .gallery-teaser p {
+      color: #555;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* FAQ Accordion Styles */
+    .faq-accordion {
+      border: 1px solid #e2ddd5;
+      border-radius: 6px;
+      margin-bottom: 0.85rem;
+      background-color: var(--light-bg);
+      overflow: hidden;
+    }
+    .faq-accordion summary {
+      padding: 0.95rem 1.1rem;
+      font-weight: bold;
+      color: var(--primary-color);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      transition: background-color 0.2s;
+    }
+    .faq-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+    .faq-accordion summary::after {
+      content: '+';
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: var(--accent-color);
+      flex-shrink: 0;
+    }
+    .faq-accordion[open] summary::after {
+      content: '−';
+    }
+    .faq-accordion summary:hover {
+      background-color: #f1ece2;
+    }
+    .faq-accordion p {
+      padding: 0.9rem 1.1rem;
+      border-top: 1px solid #e2ddd5;
+      background-color: var(--white);
+      color: var(--text-color);
+      font-size: 0.95rem;
     }
 
     /* Floating Back to Top Button */
@@ -377,10 +456,12 @@
     }
     .modal-content {
       background-color: var(--white);
-      margin: 12% auto; 
+      margin: 10% auto; 
       padding: 2rem;
       border-radius: 8px;
-      max-width: 500px;
+      max-width: 540px;
+      max-height: 80vh;
+      overflow-y: auto;
       box-shadow: 0 5px 15px rgba(0,0,0,0.3);
       position: relative;
     }
@@ -414,16 +495,30 @@
 
     @media (max-width: 768px) {
       nav {
-        flex-direction: column;
-        gap: 1rem;
+        padding: 0.8rem 1.2rem;
+      }
+      .menu-toggle {
+        display: block;
       }
       .nav-links {
-        flex-wrap: wrap;
-        justify-content: center;
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--primary-color);
+        padding: 1rem 1.5rem 1.4rem;
         gap: 0.8rem;
+        border-top: 1px solid rgba(212, 175, 55, 0.35);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.25);
       }
-      section {
-        scroll-margin-top: 140px;
+      .nav-links.active {
+        display: flex;
+      }
+      .nav-links a {
+        display: block;
+        padding: 0.3rem 0;
       }
       .questions-container {
         grid-template-columns: 1fr;
@@ -462,13 +557,16 @@
           <path d="M 252 10 C 240 10 239 45 239 45 H 247 C 247 45 248 25 252 18 C 256 25 257 45 257 45 H 265 C 265 45 264 10 252 10 Z"/>
         </svg>
       </a>
-      <ul class="nav-links">
-        <li><a href="#who-we-are">Who We Are</a></li>
-        <li><a href="#upcoming-events">Upcoming Events</a></li>
-        <li><a href="#auditions-info">Auditions &amp; Practical Info</a></li>
-        <li><a href="#questions">Questions</a></li>
-        <li><a href="#previous-shows">Previous Shows Gallery</a></li>
-        <li><a href="#contact">Contact</a></li>
+
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" onclick="toggleMenu()">&#9776; Menu</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#who-we-are" onclick="closeMenu()">Who We Are</a></li>
+        <li><a href="#upcoming-events" onclick="closeMenu()">Upcoming Events</a></li>
+        <li><a href="#auditions-info" onclick="closeMenu()">Auditions &amp; Practical Info</a></li>
+        <li><a href="#questions" onclick="closeMenu()">Questions</a></li>
+        <li><a href="#previous-shows" onclick="closeMenu()">Previous Shows Gallery</a></li>
+        <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
       </ul>
     </nav>
   </header>
@@ -507,212 +605,3 @@
 
     <!-- Upcoming Events & Countdown -->
     <section id="upcoming-events">
-      <h2>Upcoming Events</h2>
-      <p>Our standard event is performing at the International Gilbert and Sullivan Festival. The show we will be performing in 2027 has not yet been announced. But when it is, we will be sure to update! Our performance and rehearsal dates will also be released shortly.</p>
-
-      <!-- Live Countdown Timer Component -->
-      <div class="timer-container">
-        <div class="timer-title">Countdown to the 2027 International G&amp;S Festival</div>
-        <div class="timer-boxes">
-          <div class="timer-box">
-            <div id="days" class="timer-number">00</div>
-            <div class="timer-label">Days</div>
-          </div>
-          <div class="timer-box">
-            <div id="hours" class="timer-number">00</div>
-            <div class="timer-label">Hours</div>
-          </div>
-          <div class="timer-box">
-            <div id="minutes" class="timer-number">00</div>
-            <div class="timer-label">Minutes</div>
-          </div>
-          <div class="timer-box">
-            <div id="seconds" class="timer-number">00</div>
-            <div class="timer-label">Seconds</div>
-          </div>
-        </div>
-        <p class="timer-note">Note: The countdown date (31 July 2027) marks the first day of the festival and will be changed to our exact showday once released!</p>
-      </div>
-    </section>
-
-    <!-- Auditions & Practical Info -->
-    <section id="auditions-info">
-      <h2>Auditions &amp; Practical Info</h2>
-      <p style="margin-bottom: 1.5rem;">Next year we will perform at the International Gilbert &amp; Sullivan Festival.</p>
-      
-      <div class="grid-2">
-        <div class="card">
-          <h3>Auditions</h3>
-          <p style="margin-bottom: 1rem;">
-            If you would like to audition for a soloist part, please 
-            <a class="audition-link" onclick="openModal('soloistModal')">see further information here</a>.
-          </p>
-          <p>
-            If you would like to audition for our chorus, please 
-            <a class="audition-link" onclick="openModal('chorusModal')">see further information here</a>.
-          </p>
-        </div>
-        <div class="card">
-          <h3>Practical Information</h3>
-          <p><strong>Rehearsal venue:</strong> The Church</p>
-          <p><strong>Rehearsal dates:</strong> 1–7 July</p>
-          <p><strong>Soloist rehearsals:</strong> 30 July–7 August</p>
-          <p><strong>Show day:</strong> 7 August</p>
-          <p style="margin-top: 0.8rem; font-style: italic;">If you have any questions, please contact the director.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Questions Section -->
-    <section id="questions">
-      <h2>Questions</h2>
-      <div class="questions-container">
-        <!-- On-Page Question Form -->
-        <!-- Replace YOUR_FORM_ID below with your Formspree ID (e.g. https://formspree.io/f/xyzab123) -->
-        <form action="https://formspree.io/f/xdendovy" method="POST" class="contact-form">
-          <p style="margin-bottom: 1.2rem;">Have a question? Ask us directly on the website below!</p>
-          <div class="form-group">
-            <label for="q-name">Your Name</label>
-            <input type="text" id="q-name" name="name" required placeholder="Enter your name">
-          </div>
-          <div class="form-group">
-            <label for="q-email">Your Email</label>
-            <input type="email" id="q-email" name="email" required placeholder="Enter your email">
-          </div>
-          <div class="form-group">
-            <label for="q-message">Your Question</label>
-            <textarea id="q-message" name="question" rows="4" required placeholder="Type your question here..."></textarea>
-          </div>
-          <button type="submit" class="submit-btn">Send Question</button>
-        </form>
-
-        <!-- Quick FAQ Side-box -->
-        <div class="faq-box">
-          <h3>Common Questions</h3>
-          <p style="margin-top: 0.5rem;">Looking for quick answers?</p>
-          <button class="faq-btn" onclick="openModal('faqModal')">Frequently Asked Questions</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Previous Shows Gallery -->
-    <section id="previous-shows">
-      <h2>Previous Shows Gallery</h2>
-      <div class="gallery-placeholder">
-        <p>Pictures coming soon</p>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>Please contact our director at <a href="mailto:director@gmail.com" class="audition-link">director@gmail.com</a>.</p>
-    </section>
-  </main>
-
-  <!-- Get In Touch Modal -->
-  <div id="getInTouchModal" class="modal">
-    <div class="modal-content">
-      <span class="close-btn" onclick="closeModal('getInTouchModal')">&times;</span>
-      <h3 style="color: var(--primary-color); margin-bottom: 0.8rem;">Get in Contact</h3>
-      <p>We are excited that you want to get in contact! Either mail our director at <a href="mailto:director@gmail.com" class="audition-link">director@gmail.com</a> or <a class="audition-link" onclick="closeModal('getInTouchModal'); openModal('chorusModal');">audition to join our chorus</a>.</p>
-    </div>
-  </div>
-
-  <!-- Soloist Modal -->
-  <div id="soloistModal" class="modal">
-    <div class="modal-content">
-      <span class="close-btn" onclick="closeModal('soloistModal')">&times;</span>
-      <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">Soloist Audition Information</h3>
-      <p><strong>Next show</strong></p>
-      <p>Our next show has not been announced, but once the show and the audition information is announced, the website will be updated.</p>
-    </div>
-  </div>
-
-  <!-- Chorus Modal -->
-  <div id="chorusModal" class="modal">
-    <div class="modal-content">
-      <span class="close-btn" onclick="closeModal('chorusModal')">&times;</span>
-      <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">Chorus Audition Information</h3>
-      <p>Sing "Welcome Gentry" and send to the director.</p>
-    </div>
-  </div>
-
-  <!-- FAQ Modal -->
-  <div id="faqModal" class="modal">
-    <div class="modal-content">
-      <span class="close-btn" onclick="closeModal('faqModal')">&times;</span>
-      <h3 style="color: var(--primary-color); margin-bottom: 1.2rem;">Frequently Asked Questions</h3>
-      
-      <p><strong>Is there an age limit for performing with you?</strong></p>
-      <p style="margin-top: 0.2rem; margin-bottom: 1rem;">Yes, we do have an upper limit of 80. More info coming...</p>
-      
-      <p><strong>Is there a show-fee?</strong></p>
-      <p style="margin-top: 0.2rem; margin-bottom: 1rem;">Yes.......</p>
-      
-      <p><strong>Do I need to know the music and lyrics off book when I arrive?</strong></p>
-      <p style="margin-top: 0.2rem;">Yes...</p>
-    </div>
-  </div>
-
-  <footer>
-    <p>Website manager is <a href="mailto:sae17b@gmail.com" class="footer-link">Sophia Eriksson</a></p>
-  </footer>
-
-  <script>
-    /* Modal Handlers */
-    function openModal(modalId) {
-      document.getElementById(modalId).style.display = 'block';
-    }
-    function closeModal(modalId) {
-      document.getElementById(modalId).style.display = 'none';
-    }
-    window.onclick = function(event) {
-      if (event.target.classList.contains('modal')) {
-        event.target.style.display = 'none';
-      }
-    }
-
-    /* Back to Top Scroll Logic */
-    const backToTopBtn = document.getElementById("backToTopBtn");
-    window.onscroll = function() {
-      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
-        backToTopBtn.style.display = "block";
-      } else {
-        backToTopBtn.style.display = "none";
-      }
-    };
-    function scrollToTop() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    /* Live Countdown Logic (Targeting July 31, 2027) */
-    const targetDate = new Date("July 31, 2027 00:00:00").getTime();
-
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const difference = targetDate - now;
-
-      if (difference > 0) {
-        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((difference % (1000 * 60)) / 1000);
-
-        document.getElementById("days").innerText = days < 10 ? "0" + days : days;
-        document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
-        document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
-        document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
-      } else {
-        document.getElementById("days").innerText = "00";
-        document.getElementById("hours").innerText = "00";
-        document.getElementById("minutes").innerText = "00";
-        document.getElementById("seconds").innerText = "00";
-      }
-    }
-
-    setInterval(updateCountdown, 1000);
-    updateCountdown();
-  </script>
-</body>
-</html>
